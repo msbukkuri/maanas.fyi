@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How I build roadmap slides · Maanas Bukkuri</title>
+<meta name="description" content="How I build product roadmap slides that tell a story: the thinking behind them, plus two free PowerPoint templates to download.">
+<meta name="theme-color" content="#1e2635">
+<meta property="og:title" content="How I build roadmap slides">
+<meta property="og:description" content="The thinking behind roadmap slides that tell a story, plus two free PowerPoint templates.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://maanas.fyi/roadmap-slides">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,600;0,700;0,800;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1e2635;--surf:#162840;--deep:#12202e;--line:#2a3848;--line2:#1e3048;--ice:#5090c8;--bright:#6aabdc;--mid:#8ab8d4;--light:#b8d4e8;--pale:#d8e8f4;--white:#eef4ff;--body:#d0e0ec;--muted:#8aaec4;--dim:#6a8aa0;--grey:#3a4a5c;--warm:#e0a85a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--body);font:400 16.5px/1.65 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--bright)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+h1,h2,h3{color:var(--white);margin:0;line-height:1.08;font-weight:800;letter-spacing:-.5px}
+h1{font-size:clamp(34px,6vw,54px)}
+h2{font-size:clamp(26px,4vw,38px)}
+h3{font-size:19px;letter-spacing:0;line-height:1.3}
+p{margin:0 0 14px;max-width:66ch}
+.muted{color:var(--muted)}
+.small{font-size:14px;color:var(--muted)}
+/* top bar */
+.bar{background:var(--deep);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px;flex-wrap:wrap}
+.lock{display:flex;align-items:center;gap:10px;color:var(--white);font-weight:700;font-size:17px}
+.lock i{font-weight:300;color:var(--bright)}
+.nav{display:flex;gap:18px;font-size:14px;overflow-x:auto}
+.nav a{color:var(--mid);text-decoration:none;white-space:nowrap;padding:10px 0}
+.nav a:hover,.nav a:focus-visible{color:var(--white)}
+/* hero */
+.hero{padding:48px 0 40px;border-bottom:1px solid var(--line)}
+.hero .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:center}
+.hero p.lead{font-size:18.5px;color:var(--light);margin-top:18px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:8px;border:1px solid var(--ice);background:var(--ice);color:#0f1a26;font:700 15px "Plus Jakarta Sans",sans-serif;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--bright)}
+.btn:hover{filter:brightness(1.1)}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--bright);outline-offset:3px}
+.btn[hidden]{display:none}
+/* slide mock */
+.slide{aspect-ratio:16/9;background:#f7f9fc;border-radius:10px;box-shadow:0 24px 60px rgba(0,0,0,.45);overflow:hidden;display:flex;flex-direction:column;color:#1d2a3a;font-size:clamp(7px,1.05vw,11px);line-height:1.25}
+.slide .st{background:#1e2635;color:#d8e8f4;font-weight:700;font-size:1.6em;padding:.55em 1em}
+.slide .sb{flex:1;padding:.8em 1.1em;display:flex;flex-direction:column;gap:.5em;min-height:0}
+.qs{display:grid;grid-template-columns:7em repeat(4,minmax(0,1fr));font-weight:700;color:#41536a;border-bottom:2px solid #41536a;padding-bottom:.2em}
+.lane{display:grid;grid-template-columns:7em minmax(0,1fr);align-items:center;gap:0;border-bottom:1px solid #d5dde8;padding:.35em 0}
+.lane b{font-weight:700;color:#2b3b50}
+.track{position:relative;height:3.6em}
+.bx{position:absolute;height:1.35em;border-radius:1em;font-size:.95em;display:flex;align-items:center;padding:0 .7em;white-space:nowrap;overflow:hidden;color:#fff;font-weight:600}
+.g{background:#9aa6b4}.gr{background:#2e9b5a}.bl{background:#2f7fd0}
+.theme{margin-top:auto;border:1.5px solid #2f7fd0;border-radius:.5em;padding:.4em .7em;font-style:italic;color:#24496f;background:#eef5fd}
+/* one-pager mock */
+.op{display:grid;grid-template-columns:minmax(0,1fr) 11em;gap:.8em;flex:1;min-height:0}
+.cap{background:#e6eef9;border:1px solid #b9cbe4;border-radius:.4em;padding:.6em;display:flex;flex-direction:column;gap:.45em;font-size:.95em}
+.cap h4{margin:0;font-size:1.05em;text-align:center}
+.split{display:flex;height:1.6em;border-radius:.3em;overflow:hidden;font-weight:700;color:#fff;font-size:.9em}
+.split span{display:flex;align-items:center;justify-content:center}
+.rock{background:#fff;border-left:.35em solid #2f7fd0;padding:.3em .5em;border-radius:.2em}
+.rel{display:inline-block;border:1px solid #41536a;border-radius:.3em;padding:0 .4em;font-size:.85em;background:#fff;color:#1d2a3a}
+.next{border:1px dashed #41536a;border-radius:.4em;padding:.3em .6em;color:#41536a}
+/* sections */
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+.kicker{color:var(--ice);font-weight:700;font-size:15px;margin-bottom:8px}
+.intro{margin:14px 0 30px;color:var(--light);font-size:17.5px}
+/* before/after */
+.ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:10px 0 34px}
+.card{background:var(--surf);border:1px solid var(--line2);border-radius:10px;padding:20px}
+.card.bad{opacity:.85}
+.card .lab{font-size:14px;font-weight:700;color:var(--ice);margin-bottom:8px}
+.card.bad .lab{color:var(--dim)}
+.card .say{font-size:19px;color:var(--white);font-weight:600;line-height:1.4}
+.card.bad .say{color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(138,174,196,.5)}
+.prin{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pr{background:var(--surf);border:1px solid var(--line2);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.pr svg{width:100%;height:64px;display:block}
+.pr p{margin:0;color:var(--light);font-size:15.5px}
+/* capacity */
+.capband{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:36px;align-items:center}
+.bigsplit{display:flex;height:96px;border-radius:12px;overflow:hidden;margin:18px 0 10px}
+.bigsplit div{display:flex;flex-direction:column;justify-content:center;padding:0 18px}
+.bigsplit .a{flex:80;background:var(--ice);color:#0f1a26}
+.bigsplit .b{flex:20;background:var(--warm);color:#2a1a06}
+.bigsplit strong{font-size:30px;line-height:1}
+.bigsplit span{font-size:13.5px;font-weight:600}
+.weeks{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.wk{display:grid;grid-template-columns:9em minmax(0,1fr) 4em;gap:10px;align-items:center;font-size:15px}
+.wk .t{height:18px;background:var(--deep);border-radius:9px;overflow:hidden}
+.wk .t i{display:block;height:100%;background:var(--bright);border-radius:9px}
+.wk em{font-style:normal;color:var(--muted);text-align:right}
+.callout{background:#18222e;border-left:3.5px solid var(--ice);border-radius:0 6px 6px 0;padding:16px 20px;margin:22px 0}
+.callout .lab{font-size:13px;font-weight:700;color:var(--ice);margin-bottom:6px}
+.callout p{font-style:italic;color:#c0d8ec;margin:0;font-size:17px}
+/* templates */
+.tpl{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:36px;align-items:start;margin-bottom:56px}
+.tpl:last-child{margin-bottom:0}
+.tpl h3{font-size:24px;margin-bottom:10px}
+.steps{margin:14px 0 20px;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:0 0 12px 40px;color:var(--light);font-size:15.5px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--surf);border:1px solid var(--ice);color:var(--bright);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+.dl{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.note{font-size:14px;color:var(--muted);min-height:1.4em;margin-top:8px}
+/* rhythm */
+.rhythm{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:26px;position:relative}
+.rs{padding:0 14px 0 0;position:relative}
+.rs .dot{width:18px;height:18px;border-radius:50%;background:var(--ice);box-shadow:0 0 0 6px rgba(80,144,200,.18);margin-bottom:16px;position:relative;z-index:1}
+.rs::before{content:"";position:absolute;left:9px;right:0;top:8px;height:2px;background:var(--line)}
+.rs:last-child::before{display:none}
+.rs h3{font-size:16.5px;margin-bottom:6px}
+.rs p{font-size:14.5px;color:var(--muted);margin:0}
+.rs .wk2{font-size:13px;color:var(--ice);font-weight:700;margin-bottom:4px}
+/* tips */
+.tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.tips .card p{margin:0;color:var(--light);font-size:15.5px}
+footer{padding:36px 0 44px;color:var(--dim);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+@media(max-width:900px){
+ .hero .grid,.capband,.tpl{grid-template-columns:minmax(0,1fr)}
+ .prin,.tips{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .rhythm{grid-template-columns:minmax(0,1fr);gap:18px}
+ .rs{padding:0 0 0 34px}.rs .dot{position:absolute;left:0;top:2px;margin:0}.rs::before{left:8px;right:auto;top:20px;bottom:-20px;width:2px;height:auto}
+}
+@media(max-width:600px){
+ .prin,.tips,.ba{grid-template-columns:minmax(0,1fr)}
+ .nav{display:none}
+ .slide{font-size:7px}
+ .op{grid-template-columns:minmax(0,1fr) 9em}
+}
+</style>
+<script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
+</head>
+<body>
+
+<header class="bar"><div class="wrap">
+  <a class="lock" href="/" style="text-decoration:none" aria-label="Maanas Bukkuri, home">
+    <svg width="34" height="28" viewBox="0 0 56 46" fill="none" aria-hidden="true"><path d="M3 43 L3 8 L28 24 L53 8 L53 43" stroke="rgba(255,255,255,0.1)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 38 C11 38 17 20 28 25 C39 30 45 6 53 6" stroke="#5090c8" stroke-width="2.5" stroke-linecap="round"/><circle cx="28" cy="25" r="8" fill="rgba(80,144,200,0.1)"/><circle cx="28" cy="25" r="5" fill="rgba(80,144,200,0.18)"/><circle cx="28" cy="25" r="2.8" fill="#5090c8"/></svg>
+    <span>Inflection <i>Point</i></span>
+  </a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#thinking">The thinking</a><a href="#capacity">Capacity</a><a href="#templates">Templates</a><a href="#rhythm">Quarterly rhythm</a>
+  </nav>
+</div></header>
+
+<div class="hero"><div class="wrap grid">
+  <div>
+    <h1>How I build roadmap slides</h1>
+    <p class="lead">Here's the system I've used for every roadmap I've put in front of leadership. Two templates you can download, and the thinking behind them, so the slides tell a story instead of listing features.</p>
+    <div class="ctas">
+      <a class="btn" href="#templates">Get the templates</a>
+      <a class="btn ghost" href="#thinking">See the thinking</a>
+    </div>
+  </div>
+  <div class="slide" role="img" aria-label="Mock-up of the portfolio roadmap template: four product swimlanes across four quarters, with grey initiative bars, green integration bars and a theme box at the bottom">
+    <div class="st">Strategic Roadmaps – Portfolio</div>
+    <div class="sb">
+      <div class="qs"><span></span><span>Q1</span><span>Q2</span><span>Q3</span><span>Q4</span></div>
+      <div class="lane"><b>Product A</b><div class="track"><span class="bx g" style="left:0;width:28%;top:0">Initiative</span><span class="bx g" style="left:30%;width:30%;top:0">Initiative</span><span class="bx gr" style="left:48%;width:32%;top:1.9em">Integration with B</span></div></div>
+      <div class="lane"><b>Product B</b><div class="track"><span class="bx g" style="left:0;width:40%;top:0">Initiative</span><span class="bx gr" style="left:42%;width:30%;top:0">Integration with A</span><span class="bx bl" style="left:74%;width:26%;top:1.9em">Initiative</span></div></div>
+      <div class="lane"><b>Product C</b><div class="track"><span class="bx g" style="left:0;width:34%;top:0">Initiative</span><span class="bx gr" style="left:36%;width:34%;top:1.9em">Integration with C</span><span class="bx g" style="left:72%;width:28%;top:0">Initiative</span></div></div>
+      <div class="theme">Theme for the year: connect the products so data is entered once and flows everywhere.</div>
+    </div>
+  </div>
+</div></div>
+
+<section id="thinking"><div class="wrap">
+  <div class="kicker">The thinking</div>
+  <h2>A roadmap is an argument, not a list</h2>
+  <p class="intro">Everyone in the room wants to know three things: what problem are we fixing, what will it cost, and what are we not doing. Every choice on these slides answers one of those.</p>
+
+  <div class="ba">
+    <div class="card bad"><div class="lab">How most roadmaps say it</div><div class="say">Bulk approval feature, Q2</div></div>
+    <div class="card"><div class="lab">How I say it</div><div class="say">Ops managers will be able to approve a week of requests at once, which removes a day of back-and-forth every week.</div></div>
+  </div>
+
+  <div class="prin" id="prin"></div>
+</div></section>
+
+<section id="capacity"><div class="wrap capband">
+  <div>
+    <div class="kicker">Make the trade-off visible</div>
+    <h2>Show the capacity, not just the plan</h2>
+    <p class="intro">This is the part leaders skip until it bites them. If the slide shows how many dev weeks exist and where they go, the "can we also squeeze in…" conversation answers itself.</p>
+    <div class="bigsplit" role="img" aria-label="80 percent of capacity goes to the roadmap, 20 percent is held in reserve">
+      <div class="a"><strong>80%</strong><span>Roadmap: the Big Rocks</span></div>
+      <div class="b"><strong>20%</strong><span>Reserve</span></div>
+    </div>
+    <p class="small">The 20% reserve covers unplanned customer requests, run-the-business work and tech debt. Protect it, or the roadmap slips every quarter.</p>
+  </div>
+  <div class="card">
+    <div class="lab" style="font-size:14px;font-weight:700;color:var(--ice);margin-bottom:10px">Size the Big Rocks in dev weeks</div>
+    <div class="weeks" id="weeks"></div>
+    <p class="small" style="margin:14px 0 0">Example: 40 dev weeks of roadmap capacity in the quarter. The bars show how far each rock eats into it, so the fourth idea visibly doesn't fit.</p>
+  </div>
+</div></section>
+
+<section id="templates"><div class="wrap">
+  <div class="kicker">The templates</div>
+  <h2>Two slides that do most of the work</h2>
+  <p class="intro">Both are PowerPoint files and open in Google Slides too. Every placeholder is in [brackets], so you can see at a glance what still needs filling.</p>
+
+  <div class="tpl">
+    <div class="slide" role="img" aria-label="Mock-up of the product roadmap template: initiatives as blue bars with release tags on a quarterly timeline, a resources box on the right and the initiatives written as outcomes below">
+      <div class="st">Portfolio Roadmap – Product</div>
+      <div class="sb">
+        <div class="op">
+          <div style="display:flex;flex-direction:column;gap:.45em">
+            <div class="qs" style="grid-template-columns:repeat(4,minmax(0,1fr))"><span>Q1</span><span>Q2</span><span>Q3</span><span>Q4</span></div>
+            <div class="track" style="height:7.4em">
+              <span class="bx bl" style="left:0;width:28%;top:0">Initiative 1</span><span class="rel" style="position:absolute;left:22%;top:1.6em">Rel. x.x</span>
+              <span class="bx bl" style="left:24%;width:30%;top:3em">Initiative 2</span><span class="rel" style="position:absolute;left:49%;top:4.6em">Rel. x.x</span>
+              <span class="bx bl" style="left:52%;width:34%;top:0">Initiative 3</span><span class="rel" style="position:absolute;left:80%;top:1.6em">Rel. x.x</span>
+              <span class="bx bl" style="left:70%;width:30%;top:6em">Initiative 4</span>
+            </div>
+            <div class="rock">Initiative 1: <b>who</b> will be able to <b>do what</b>, which <b>removes what pain</b>.</div>
+            <div class="rock">Initiative 2: <b>who</b> will be able to <b>do what</b>, which <b>unlocks what outcome</b>.</div>
+          </div>
+          <div class="cap"><h4>Resources</h4><div class="split"><span style="flex:80;background:#2f7fd0">80%</span><span style="flex:20;background:#d08a2f">20</span></div><div>Roadmap vs customer requests and run-the-business</div><div>Key dependency to call out</div></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h3>Portfolio view and product roadmap</h3>
+      <p class="muted">Two slides. The first shows every product as a swimlane so leadership sees the whole year and where products connect. The second zooms into one product with its releases and its people.</p>
+      <ol class="steps">
+        <li>Write the theme for the year in one sentence first. If you can't, the roadmap isn't ready.</li>
+        <li>Put each product in a lane. Grey bars are standalone work, green bars are integrations between products.</li>
+        <li>On the product slide, write each initiative as who can do what, and what pain it removes.</li>
+        <li>Fill the resources box with the real split, and name the dependency that could sink it.</li>
+      </ol>
+      <div class="dl">
+        <a class="btn" href="/roadmap-slides/roadmap-template-portfolio-and-product.pptx" download="Roadmap template - portfolio and product.pptx">Download template (.pptx)</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="tpl">
+    <div class="slide" role="img" aria-label="Mock-up of the product one-pager: Big Rocks on a quarterly timeline with release tags and a next-up parking lot, and a capacity panel on the right with dev weeks, an 80 to 20 split and the team">
+      <div class="st">Portfolio Roadmap – Product</div>
+      <div class="sb">
+        <div class="op">
+          <div style="display:flex;flex-direction:column;gap:.45em">
+            <div class="qs" style="grid-template-columns:repeat(4,minmax(0,1fr))"><span>Q1</span><span>Q2</span><span>Q3</span><span>Q4</span></div>
+            <div class="track" style="height:5.6em">
+              <span class="bx bl" style="left:0;width:48%;top:0">Big Rock 1</span><span class="rel" style="position:absolute;left:42%;top:1.6em">Rel. x.x</span>
+              <span class="bx g" style="left:0;width:44%;top:3.4em">Customer requests and minor RTB</span>
+              <span class="bx bl" style="left:50%;width:44%;top:0">Big Rock 2</span><span class="rel" style="position:absolute;left:86%;top:1.6em">Rel. x.x</span>
+              <span class="bx g" style="left:50%;width:44%;top:3.4em">Customer requests and minor RTB</span>
+            </div>
+            <div class="next">Next up / tracking for next year: next initiative, next initiative</div>
+            <div class="rock">Big Rock 1: <b>who</b> can't <b>do what</b> today because <b>the gap</b>. This will <b>change what</b>.</div>
+          </div>
+          <div class="cap"><h4>LOE on Big Rocks</h4><div>[X] dev weeks · Rock 1<br>[X] dev weeks · Rock 2</div><div class="split"><span style="flex:80;background:#2f7fd0">80%</span><span style="flex:20;background:#d08a2f">20</span></div><div>Team: onshore devs, tech lead, offshore devs, QA</div></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h3>Product one-pager with capacity</h3>
+      <p class="muted">One slide per product. This is the one I'd bring to a planning review, because it puts the problem, the plan and the capacity on the same page.</p>
+      <ol class="steps">
+        <li>Pick two or three Big Rocks. Write each one problem first, in the user's words.</li>
+        <li>Size each rock in dev weeks in the LOE table, then check the total against the 80%.</li>
+        <li>Place the rocks on the timeline by quarter, with a release tag where each one lands.</li>
+        <li>Park everything that didn't fit in "Next up". It shows you heard the ask without promising it.</li>
+      </ol>
+      <div class="dl">
+        <a class="btn" href="/roadmap-slides/roadmap-template-product-one-pager.pptx" download="Roadmap template - product one-pager.pptx">Download template (.pptx)</a>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="rhythm"><div class="wrap">
+  <div class="kicker">Keep it alive</div>
+  <h2>Re-cast it every quarter</h2>
+  <p class="intro">A roadmap that's only updated once a year turns into fiction by March. I keep a planning sheet behind the deck and run this loop every quarter.</p>
+  <div class="rhythm" id="rhythm"></div>
+
+  <div class="callout">
+    <div class="lab">In my own words</div>
+    <p>The slide is the last step, not the first. If the planning underneath is honest about capacity, the slide almost writes itself, and nobody is surprised in the review.</p>
+  </div>
+
+  <div class="tips" id="tips"></div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="lock" style="font-size:15px">
+    <svg width="28" height="22" viewBox="0 0 32 26" fill="none" aria-hidden="true"><path d="M2 24L2 4L16 12L30 4L30 24" stroke="rgba(255,255,255,0.12)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 21 C6 21 9 11 16 14 C23 17 26 3 30 3" stroke="#5090c8" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="14" r="3" fill="#5090c8"/></svg>
+    <span>Inflection <i>Point</i></span>
+  </div>
+  <a href="/" style="color:inherit">maanas.fyi</a>
+</div></footer>
+
+<script>
+{
+const icons={
+ slide:'<rect x="8" y="10" width="64" height="44" rx="4" fill="none" stroke="#5090c8" stroke-width="2"/><rect x="16" y="20" width="22" height="5" rx="2.5" fill="#6aabdc"/><rect x="16" y="30" width="34" height="5" rx="2.5" fill="#3a4a5c"/><rect x="16" y="40" width="18" height="5" rx="2.5" fill="#3a4a5c"/>',
+ problem:'<circle cx="30" cy="32" r="16" fill="none" stroke="#e0a85a" stroke-width="2"/><path d="M30 24v10" stroke="#e0a85a" stroke-width="3" stroke-linecap="round"/><circle cx="30" cy="40" r="2" fill="#e0a85a"/><path d="M52 32h24" stroke="#5090c8" stroke-width="2" stroke-linecap="round"/><path d="M70 26l6 6-6 6" stroke="#5090c8" stroke-width="2" fill="none" stroke-linecap="round"/>',
+ rocks:'<circle cx="22" cy="38" r="13" fill="#5090c8"/><circle cx="46" cy="40" r="10" fill="#6aabdc"/><circle cx="64" cy="43" r="7" fill="#8ab8d4"/><circle cx="80" cy="46" r="3" fill="#3a4a5c"/><circle cx="88" cy="46" r="3" fill="#3a4a5c"/>',
+ capacity:'<rect x="8" y="24" width="70" height="18" rx="4" fill="#5090c8"/><rect x="78" y="24" width="18" height="18" rx="4" fill="#e0a85a"/>',
+ weeks:'<rect x="8" y="16" width="60" height="8" rx="4" fill="#6aabdc"/><rect x="8" y="30" width="40" height="8" rx="4" fill="#6aabdc"/><rect x="8" y="44" width="24" height="8" rx="4" fill="#6aabdc"/>',
+ quarters:'<path d="M6 32h100" stroke="#3a4a5c" stroke-width="2"/><g fill="#5090c8"><circle cx="16" cy="32" r="5"/><circle cx="42" cy="32" r="5"/><circle cx="68" cy="32" r="5"/><circle cx="94" cy="32" r="5"/></g>',
+ parking:'<rect x="10" y="14" width="80" height="36" rx="6" fill="none" stroke="#8ab8d4" stroke-width="2" stroke-dasharray="5 4"/><rect x="20" y="26" width="26" height="12" rx="6" fill="#3a4a5c"/><rect x="54" y="26" width="26" height="12" rx="6" fill="#3a4a5c"/>',
+ theme:'<circle cx="18" cy="20" r="7" fill="#5090c8"/><circle cx="82" cy="20" r="7" fill="#5090c8"/><circle cx="50" cy="48" r="7" fill="#5090c8"/><path d="M25 20h50M22 26l23 18M78 26l-23 18" stroke="#2e9b5a" stroke-width="2.5"/>',
+ loop:'<path d="M50 14a18 18 0 1 1-16 10" fill="none" stroke="#5090c8" stroke-width="2.5" stroke-linecap="round"/><path d="M28 18l6 6 6-7" fill="none" stroke="#5090c8" stroke-width="2.5" stroke-linecap="round"/>'
+};
+const prin=[
+ ['slide','One slide per product','Each product gets its own page. Leadership can find their product in seconds, and owners can update their slide without touching anyone else\'s.'],
+ ['problem','Lead with the problem','Write who it helps, what they can do, and what pain goes away. A feature name tells the room nothing about why it matters.'],
+ ['rocks','Name a few Big Rocks','Two or three per product. If everything is a priority, nothing is, and the room can\'t tell what you\'d protect when things get tight.'],
+ ['capacity','Make capacity visible','Show the 80/20 split and the team on the slide. It turns "can we add one more?" into a trade-off people can see.'],
+ ['weeks','Size in dev weeks','Rough is fine. Dev weeks are a unit leaders understand, and they make it obvious when the plan is bigger than the team.'],
+ ['quarters','Quarters, not dates','Releases sit in a quarter with a release tag. Exact dates on a roadmap become promises you didn\'t mean to make.'],
+ ['parking','Keep a "Next up" lot','Asks that didn\'t make it go in a parking lot on the slide. People see they were heard, and you don\'t commit to them.'],
+ ['theme','One theme for the portfolio','One sentence that ties every product together. For us it was integrations, so green bars between products told the story.'],
+ ['loop','Re-cast every quarter','A planning sheet sits behind the deck. The slides are refreshed from it each quarter, so they never drift from reality.']
+];
+document.getElementById('prin').innerHTML=prin.map(([i,t,d])=>`<div class="pr"><svg viewBox="0 0 110 64" aria-hidden="true">${icons[i]}</svg><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+const weeks=[['Big Rock 1',16],['Big Rock 2',12],['Big Rock 3',8],['Idea 4',10]];
+let used=0;
+document.getElementById('weeks').innerHTML=weeks.map(([n,w])=>{used+=w;const over=used>40;return `<div class="wk"><span>${n}</span><div class="t"><i style="width:${w/16*100}%;${over?'background:#e0a85a':''}"></i></div><em>${w} wks${over?' ✕':''}</em></div>`}).join('')+`<div class="wk" style="border-top:1px solid var(--line);padding-top:10px"><span><b style="color:var(--white)">Fits in 40</b></span><span class="muted" style="font-size:14px">Rocks 1–3 use 36 weeks. Idea 4 goes to "Next up".</span><span></span></div>`;
+
+const rhythm=[
+ ['Weeks 1–2','Gather the asks','Customer requests, sales asks, tech debt, run-the-business work. All of it goes in the planning sheet.'],
+ ['Week 3','Size it','Rough dev weeks per item with the tech leads. Good enough beats precise.'],
+ ['Week 4','Fit it to the 80%','Pick the Big Rocks that fit. Everything else moves to "Next up".'],
+ ['Week 5','Re-cast the slides','Update each product slide and the portfolio view from the sheet.'],
+ ['Week 6','Walk it through','Review with leadership, product owner by product owner. No surprises.']
+];
+document.getElementById('rhythm').innerHTML=rhythm.map(([w,t,d])=>`<div class="rs"><div class="dot"></div><div class="wk2">${w}</div><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+const tips=[
+ ['Replace the placeholders','Change YYYY to the year, and swap the "[Company] Confidential" footer for your own.'],
+ ['Keep each line short','One to two lines per initiative. If it needs a paragraph, it belongs in the speaker notes.'],
+ ['Use colour as meaning','Blue is roadmap work, grey is standalone or reserve work, green is integration. Keep it consistent across every slide.']
+];
+document.getElementById('tips').innerHTML=tips.map(([t,d])=>`<div class="card"><h3 style="margin-bottom:8px">${t}</h3><p>${d}</p></div>`).join('');
+
+}
+</script>
+</body>
+</html>
